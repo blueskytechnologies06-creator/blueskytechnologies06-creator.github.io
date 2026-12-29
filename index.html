@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Blue Sky Technologies — Mobile Apps &amp; Games</title>
+      <meta name="description" content="Official developer website for Blue Sky Technologies — makers of Stacko and
+      PaperPing for Android." />
+      <style>
+        :root {
+          color-scheme: dark;
+          --bg: #11142b;
+          --surface: #1d224a;
+          --card: rgba(17, 20, 43, 0.58);
+          --border: #30386c;
+          --text: #ffffff;
+          --muted: #b0b8df;
+          --accent: #ffd166;
+          --mint: #06d6a0;
+          --coral: #ff6b6b;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background: radial-gradient(circle at top, #202759 0%, var(--bg) 62%);
+          color: var(--text);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+          line-height: 1.6;
+        }
+
+        main {
+          width: 100%;
+          max-width: 720px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 22px;
+          padding: 36px 28px;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+        }
+
+        .badge {
+          display: inline-block;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--accent);
+          background: rgba(255, 209, 102, 0.12);
+          border: 1px solid rgba(255, 209, 102, 0.35);
+          padding: 4px 12px;
+          border-radius: 999px;
+          margin-bottom: 16px;
+        }
+
+        h1 {
+          font-size: clamp(28px, 5vw, 40px);
+          line-height: 1.15;
+          margin-bottom: 10px;
+        }
+
+        .lead {
+          color: var(--muted);
+          font-size: 16px;
+          margin-bottom: 28px;
+        }
+
+        h2 {
+          font-size: 12px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 12px;
+        }
+
+        .apps {
+          display: grid;
+          gap: 14px;
+          margin-bottom: 28px;
+        }
+
+        .app-card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 18px 20px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+        }
+
+        .app-info {
+          flex: 1 1 280px;
+        }
+
+        .app-header {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 4px;
+        }
+
+        .app-name {
+          font-size: 18px;
+          font-weight: 700;
+        }
+
+        .tag {
+          font-size: 11px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 999px;
+          letter-spacing: 0.03em;
+        }
+
+        .tag-game {
+          color: var(--accent);
+          background: rgba(255, 209, 102, 0.14);
+          border: 1px solid rgba(255, 209, 102, 0.35);
+        }
+
+        .tag-app {
+          color: var(--mint);
+          background: rgba(6, 214, 160, 0.14);
+          border: 1px solid rgba(6, 214, 160, 0.35);
+        }
+
+        .app-desc {
+          font-size: 14px;
+          color: var(--muted);
+        }
+
+        .actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .btn {
+          display: inline-block;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--bg);
+          background: var(--accent);
+          padding: 9px 14px;
+          border-radius: 10px;
+          white-space: nowrap;
+        }
+
+        .btn-ghost {
+          color: var(--text);
+          background: transparent;
+          border: 1px solid var(--border);
+        }
+
+        .btn:hover {
+          opacity: 0.9;
+        }
+
+        footer {
+          border-top: 1px solid var(--border);
+          padding-top: 18px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 13px;
+          color: var(--muted);
+        }
+
+        footer a {
+          color: var(--accent);
+          text-decoration: none;
+        }
+
+        footer a:hover {
+          text-decoration: underline;
+        }
+      </style>
+    </head>
+    <body>
+      <main>
+        <span class="badge">Developer Website</span>
+        <h1>Blue Sky Technologies</h1>
+        <p class="lead">
+          Simple, fast, and thoughtfully crafted mobile apps and games for Android.
+        </p>
+
+        <h2>Our Apps &amp; Games</h2>
+        <div class="apps">
+          <div class="app-card">
+            <div class="app-info">
+              <div class="app-header">
+                <span class="app-name">Stacko</span>
+                <span class="tag tag-game">Game</span>
+              </div>
+              <p class="app-desc">
+                Smooth 60 FPS one-tap block stacking with Classic mode, Daily Challenges, and Perfect Drop combos.
+                Play offline anytime.
+              </p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="https://play.google.com/store/apps/details?id=com.stacko" target="_blank"
+              rel="noopener">
+                Google Play
+              </a>
+              <a class="btn btn-ghost" href="/stacko/privacy-policy.html">
+                Privacy
+              </a>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-info">
+              <div class="app-header">
+                <span class="app-name">PaperPing</span>
+                <span class="tag tag-app">Productivity</span>
+              </div>
+              <p class="app-desc">
+                Privacy-first offline document scanner with on-device OCR, smart due-date reminders, PDF tools, and
+                encrypted local backups.
+              </p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="https://play.google.com/store/apps/details?id=com.paperping" target="_blank"
+              rel="noopener">
+                Google Play
+              </a>
+              <a class="btn btn-ghost" href="/paperping/privacy-policy.html">
+                Privacy
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <span>&copy; 2026 Blue Sky Technologies</span>
+          <span>
+            <a href="mailto:blueskytechnologies06@gmail.com">YOUR_SUPPORT_EMAIL</a>
+            &nbsp;&middot;&nbsp;
+            <a href="/app-ads.txt">app-ads.txt</a>
+          </span>
+        </footer>
+      </main>
+    </body>
+    </html>
