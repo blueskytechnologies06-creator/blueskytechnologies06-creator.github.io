@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061629" />
+      <stop offset="52%" stop-color="#0A2540" />
+      <stop offset="100%" stop-color="#071321" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="74%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#10F48B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#10F48B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="laser" x1="600" y1="250" x2="908" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#10F48B" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)" />
+  <rect width="1024" height="500" fill="url(#glow1)" />
+  <rect width="1024" height="500" fill="url(#glow2)" />
+  <g stroke="#38BDF8" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 100h1024M0 200h1024M0 300h1024M0 400h1024" />
+    <path d="M128 0v500M256 0v500M384 0v500M512 0v500M640 0v500M768 0v500M896 0v500" />
+  </g>
+  <g>
+    <text x="72" y="190" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="60" font-weight="700" fill="#F8FAFC">QR Scanner</text>
+    <text x="72" y="254" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="60" font-weight="700" fill="#38BDF8">Generator</text>
+    <text x="72" y="308" font-family="Inter, Arial, sans-serif" font-size="21" fill="#CBD5E1">Instant QR &amp; barcode scanning plus custom</text>
+    <text x="72" y="338" font-family="Inter, Arial, sans-serif" font-size="21" fill="#CBD5E1">QR code creation — fast, clean, and reliable.</text>
+    <g font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#E0F2FE">
+      <rect x="72" y="376" width="130" height="36" rx="18" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.38" />
+      <text x="137" y="399" text-anchor="middle">Fast Scan</text>
+      <rect x="214" y="376" width="146" height="36" rx="18" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.38" />
+      <text x="287" y="399" text-anchor="middle">QR Generator</text>
+      <rect x="372" y="376" width="112" height="36" rx="18" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.38" />
+      <text x="428" y="399" text-anchor="middle">Android</text>
+    </g>
+  </g>
+  <g transform="translate(622 118)">
+    <rect width="264" height="264" rx="34" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="2" />
+    <path d="M36 80V54c0-10 8-18 18-18h26M228 80V54c0-10-8-18-18-18h-26M36 184v26c0 10 8 18 18 18h26M228 184v26c0 10-8 18-18 18h-26" stroke="#7DD3FC" stroke-width="8" stroke-linecap="round" />
+    <rect x="58" y="58" width="58" height="58" rx="10" fill="none" stroke="#F8FAFC" stroke-width="9" />
+    <rect x="76" y="76" width="22" height="22" rx="4" fill="#38BDF8" />
+    <rect x="148" y="58" width="58" height="58" rx="10" fill="none" stroke="#F8FAFC" stroke-width="9" />
+    <rect x="166" y="76" width="22" height="22" rx="4" fill="#38BDF8" />
+    <rect x="58" y="148" width="58" height="58" rx="10" fill="none" stroke="#F8FAFC" stroke-width="9" />
+    <rect x="76" y="166" width="22" height="22" rx="4" fill="#38BDF8" />
+    <rect x="148" y="148" width="24" height="24" rx="5" fill="#F8FAFC" />
+    <rect x="182" y="148" width="24" height="24" rx="5" fill="#38BDF8" />
+    <rect x="148" y="182" width="24" height="24" rx="5" fill="#7DD3FC" />
+    <rect x="182" y="182" width="24" height="24" rx="5" fill="#10F48B" />
+  </g>
+  <rect x="600" y="246" width="308" height="7" rx="3.5" fill="url(#laser)" />
+</svg>
