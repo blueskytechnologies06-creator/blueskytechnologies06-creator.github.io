@@ -337,6 +337,8 @@ export const APPS: StudioApp[] = [
     },
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.paperping',
     privacyPolicyUrl: 'https://blueskytechnologies06-creator.github.io/paperping-privacy-policy/',
+    dataSafetyUrl:
+      'https://blueskytechnologies06-creator.github.io/paperping-privacy-policy/#data-safety',
     screenshots: [
       {
         src: '/assets/paperping/screenshot-1-home.jpg',
