@@ -407,10 +407,106 @@ a:focus-visible {
 
 /* ---------- Hero ---------- */
 .hero-section {
-  padding: 64px 0 76px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-top: -74px;
+  padding: 138px 0 92px;
+}
+
+.hero-backdrop-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-backdrop-canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pure GPU-composited drifting aurora ribbons */
+.hero-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-aurora-1 {
+  width: 58%;
+  height: 360px;
+  top: -80px;
+  left: -8%;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34), rgba(37, 99, 235, 0.14) 55%, transparent 74%);
+  animation: auroraDriftA 14s ease-in-out infinite alternate;
+}
+
+.hero-aurora-2 {
+  width: 52%;
+  height: 380px;
+  top: 12%;
+  right: -10%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--hero-accent, #8b5cf6) 42%, transparent), rgba(56, 189, 248, 0.1) 58%, transparent 76%);
+  animation: auroraDriftB 17s ease-in-out infinite alternate;
+  transition: background 0.6s ease;
+}
+
+.hero-aurora-3 {
+  width: 68%;
+  height: 210px;
+  top: 34%;
+  left: 16%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.18), rgba(16, 244, 139, 0.16), transparent);
+  animation: auroraDriftC 13s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(8%, 14%, 0) scale(1.12) rotate(6deg);
+  }
+}
+
+@keyframes auroraDriftB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04) rotate(4deg);
+  }
+  to {
+    transform: translate3d(-10%, -8%, 0) scale(1.16) rotate(-5deg);
+  }
+}
+
+@keyframes auroraDriftC {
+  from {
+    transform: translate3d(-6%, 8px, 0) scaleX(0.96);
+  }
+  to {
+    transform: translate3d(6%, -16px, 0) scaleX(1.08);
+  }
+}
+
+.hero-readability-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 46% 52% at 24% 44%, rgba(5, 8, 17, 0.56) 0%, rgba(5, 8, 17, 0.14) 68%, transparent 100%),
+    linear-gradient(180deg, rgba(5, 8, 17, 0.12) 0%, transparent 24%, transparent 74%, var(--bg) 100%);
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: center;
@@ -1905,6 +2001,39 @@ a:focus-visible {
   text-overflow: ellipsis;
 }
 
+.modal-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.modal-autoplay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.modal-autoplay-btn:hover {
+  border-color: var(--app-accent);
+  color: var(--text);
+}
+
+.modal-autoplay-btn.is-playing {
+  color: var(--text);
+  border-color: var(--app-accent-border);
+  background: var(--app-accent-soft);
+}
+
 .modal-close-btn {
   width: 36px;
   height: 36px;
@@ -1940,6 +2069,46 @@ a:focus-visible {
   border-radius: 16px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
   object-fit: contain;
+  animation: modalSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0.25;
+    transform: translateX(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.modal-progress-track {
+  height: 3px;
+  width: 100%;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.modal-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--sky), var(--app-accent));
+}
+
+.modal-progress-fill.is-running {
+  animation: modalProgress var(--autoplay-ms, 3200ms) linear forwards;
+}
+
+@keyframes modalProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .modal-nav-btn {
@@ -2126,7 +2295,7 @@ a:focus-visible {
   }
 
   .hero-section {
-    padding: 40px 0 56px;
+    padding: 112px 0 58px;
   }
 
   .eyebrow-pill {

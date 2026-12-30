@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, ExternalLink, ShieldCheck, FlaskConical } from 'lucide-react';
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  ShieldCheck,
+  FlaskConical,
+  Play,
+  Pause,
+} from 'lucide-react';
 import { buildClosedTestMailto, type StudioApp } from '../data/apps';
 
 interface GalleryModalProps {
@@ -8,11 +17,17 @@ interface GalleryModalProps {
   onClose: () => void;
 }
 
+const AUTO_SCROLL_MS = 3200;
+
 export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) {
   const [index, setIndex] = useState(initialIndex);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
     setIndex(initialIndex);
+    setIsPlaying(true);
+    setIsHovering(false);
   }, [app, initialIndex]);
 
   useEffect(() => {
@@ -22,6 +37,10 @@ export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) 
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      if (event.key === ' ') {
+        event.preventDefault();
+        setIsPlaying((curr) => !curr);
+      }
       if (event.key === 'ArrowRight') {
         setIndex((curr) => (curr + 1) % app.screenshots.length);
       }
@@ -37,9 +56,20 @@ export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) 
     };
   }, [app, onClose]);
 
+  const shouldAutoPlay = Boolean(app && app.screenshots.length > 1 && isPlaying && !isHovering);
+
+  useEffect(() => {
+    if (!app || !shouldAutoPlay) return;
+    const timer = window.setTimeout(() => {
+      setIndex((curr) => (curr + 1) % app.screenshots.length);
+    }, AUTO_SCROLL_MS);
+    return () => window.clearTimeout(timer);
+  }, [app, index, shouldAutoPlay]);
+
   if (!app) return null;
 
   const shot = app.screenshots[index] ?? app.screenshots[0];
+  const hasMultiple = app.screenshots.length > 1;
 
   return (
     <div
@@ -56,6 +86,7 @@ export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) 
             '--app-accent': app.accent,
             '--app-accent-soft': app.accentSoft,
             '--app-accent-border': app.accentBorder,
+            '--autoplay-ms': `${AUTO_SCROLL_MS}ms`,
           } as React.CSSProperties
         }
         onClick={(e) => e.stopPropagation()}
@@ -66,36 +97,80 @@ export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) 
             <div>
               <h3>{app.name}</h3>
               <p>
-                <code>{app.packageId}</code> &middot; {shot.caption}
+                {app.packageId && (
+                  <>
+                    <code>{app.packageId}</code> &middot;{' '}
+                  </>
+                )}
+                {shot.caption}
               </p>
             </div>
           </div>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close gallery">
-            <X size={20} />
-          </button>
+
+          <div className="modal-header-controls">
+            {hasMultiple && (
+              <button
+                type="button"
+                className={`modal-autoplay-btn ${isPlaying ? 'is-playing' : ''}`}
+                onClick={() => setIsPlaying((curr) => !curr)}
+                aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
+                title={isPlaying ? 'Pause auto-scroll (Space)' : 'Resume auto-scroll (Space)'}
+              >
+                {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                <span>{isPlaying ? (isHovering ? 'Paused' : 'Auto') : 'Paused'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={onClose}
+              aria-label="Close gallery"
+            >
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
-        <div className="modal-stage">
-          <button
-            type="button"
-            className="modal-nav-btn modal-nav-prev"
-            onClick={() => setIndex((curr) => (curr - 1 + app.screenshots.length) % app.screenshots.length)}
-            aria-label="Previous screenshot"
-          >
-            <ChevronLeft size={22} />
-          </button>
+        <div
+          className="modal-stage"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          {hasMultiple && (
+            <button
+              type="button"
+              className="modal-nav-btn modal-nav-prev"
+              onClick={() =>
+                setIndex((curr) => (curr - 1 + app.screenshots.length) % app.screenshots.length)
+              }
+              aria-label="Previous screenshot"
+            >
+              <ChevronLeft size={22} />
+            </button>
+          )}
 
-          <img src={shot.src} alt={shot.alt} className="modal-image" />
+          <img key={shot.src} src={shot.src} alt={shot.alt} className="modal-image" />
 
-          <button
-            type="button"
-            className="modal-nav-btn modal-nav-next"
-            onClick={() => setIndex((curr) => (curr + 1) % app.screenshots.length)}
-            aria-label="Next screenshot"
-          >
-            <ChevronRight size={22} />
-          </button>
+          {hasMultiple && (
+            <button
+              type="button"
+              className="modal-nav-btn modal-nav-next"
+              onClick={() => setIndex((curr) => (curr + 1) % app.screenshots.length)}
+              aria-label="Next screenshot"
+            >
+              <ChevronRight size={22} />
+            </button>
+          )}
         </div>
+
+        {hasMultiple && (
+          <div className="modal-progress-track" aria-hidden="true">
+            <div
+              key={`${app.id}-${index}-${shouldAutoPlay ? 'run' : 'stop'}`}
+              className={`modal-progress-fill ${shouldAutoPlay ? 'is-running' : ''}`}
+            />
+          </div>
+        )}
 
         <div className="modal-thumbs" role="group" aria-label="Choose screenshot">
           {app.screenshots.map((item, idx) => (
@@ -114,6 +189,7 @@ export function GalleryModal({ app, initialIndex, onClose }: GalleryModalProps) 
         <div className="modal-footer">
           <span className="modal-counter">
             {index + 1} / {app.screenshots.length}
+            {hasMultiple && isPlaying && !isHovering ? ' · Auto-scrolling' : ''}
           </span>
           <div className="modal-footer-actions">
             {app.privacyPolicyUrl && (

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, ShieldCheck, Sparkles, Smartphone } from 'lucide-react';
 import { APPS, type StudioApp } from '../data/apps';
+import { HeroBackdrop } from './HeroBackdrop';
 
 interface HeroProps {
   onSelectApp: (app: StudioApp) => void;
@@ -21,9 +22,11 @@ export function Hero({ onSelectApp }: HeroProps) {
 
   const liveCount = APPS.filter((a) => a.status === 'live').length;
   const testingCount = APPS.filter((a) => a.status === 'testing').length;
+  const activeApp = APPS.find((a) => a.id === focusedId) ?? raptor;
 
   return (
     <section id="top" className="hero-section">
+      <HeroBackdrop accentHex={activeApp.accent} />
       <div className="container hero-grid">
         <div className="hero-copy">
           <div className="eyebrow-pill">
